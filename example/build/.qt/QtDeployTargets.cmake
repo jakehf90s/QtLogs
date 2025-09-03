@@ -1,2 +1,0 @@
-set(__QT_DEPLOY_TARGET_QLoggerExample_FILE /Users/jakeferrer2020gmail.com/temp/QLogger/example/build/QLoggerExample.app/Contents/MacOS/QLoggerExample)
-set(__QT_DEPLOY_TARGET_QLoggerExample_TYPE EXECUTABLE)
