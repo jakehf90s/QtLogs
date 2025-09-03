@@ -37,12 +37,13 @@ int main(int argc, char *argv[]) {
 ```cpp
 // Method 1: Constructor
 auto* logger = new Logger(LogLevel::LogLevelWarning, true, "logs.txt");
+logger->registerApp(&app); // This installs message handler for qDebug, qWarning, etc.
 
 // Method 2: Step by step
 auto* logger = new Logger();
 logger->setLogLevel(LogLevel::LogLevelInfo);
 logger->enableLogFile("logs.txt");
-logger->registerApp(&app);
+logger->registerApp(&app); // Captures all Qt logging
 ```
 
 ### Logging
@@ -61,6 +62,11 @@ LOG_INFO("Info message");
 LOG_WARNING("Warning message");
 LOG_ERROR("Error message");
 LOG_CRITICAL("Critical message");
+
+// Qt logging (captured automatically after registerApp)
+qDebug() << "This goes through our logger";
+qWarning() << "This also goes through our logger";
+qCritical() << "All Qt logging is captured";
 ```
 
 ### Filtering

@@ -1,0 +1,7 @@
+[2025-09-04 00:58:28.826] [INFO] [main] [main.cpp] Application started
+[2025-09-04 00:58:28.826] [INFO] [main] [main.cpp] This is using the LOG_INFO macro
+[2025-09-04 00:58:28.826] [WARNING] [main] [main.cpp] This is using the LOG_WARNING macro
+[2025-09-04 00:58:28.826] [INFO] This qInfo message will be captured by our logger
+[2025-09-04 00:58:28.826] [WARNING] This qWarning message will be captured by our logger
+[2025-09-04 00:58:28.955] [INFO] [main] [main.cpp] Main window shown
+[2025-09-04 01:01:00.477] [INFO] [main] [main.cpp] Application exiting

@@ -77,6 +77,7 @@ public:
     QString getLogFileName() const { return m_logFileName; }
 
     void registerApp(QApplication* app);
+    static void messageHandler(QtMsgType type, const QMessageLogContext& context, const QString& msg);
 
     // Plugin system
     void attachPlugin(IPlugin* plugin);
@@ -114,6 +115,7 @@ private:
     std::vector<LogFilter> m_filters;
     QList<IPlugin*> m_plugins;
     QApplication* m_app;
+    static Logger* s_instance;
 
     QString levelToString(LogLevel level) const;
     bool shouldLog(LogLevel level, const QString& message, const QString& fileName, 
@@ -137,6 +139,8 @@ private:
 #define LOG_CRITICAL(msg) logger->critical(msg, __FILE__, __FUNCTION__, "", __LINE__)
 
 #ifdef LOGGER_IMPL
+
+Logger* Logger::s_instance = nullptr;
 
 Logger::Logger()
     : m_logLevel(LogLevel::LogLevelInfo)
@@ -212,8 +216,57 @@ void Logger::disableLogFile()
 void Logger::registerApp(QApplication* app)
 {
     m_app = app;
-    // Note: Without QObject inheritance, we can't use Qt's signal/slot system
-    // The application should manually call flush() or the destructor will handle it
+    s_instance = this;
+    qInstallMessageHandler(messageHandler);
+}
+
+void Logger::messageHandler(QtMsgType type, const QMessageLogContext& context, const QString& msg)
+{
+    if (!s_instance) {
+        return;
+    }
+
+    LogLevel level;
+    switch (type) {
+        case QtDebugMsg:
+            level = LogLevel::LogLevelDebug;
+            break;
+        case QtInfoMsg:
+            level = LogLevel::LogLevelInfo;
+            break;
+        case QtWarningMsg:
+            level = LogLevel::LogLevelWarning;
+            break;
+        case QtCriticalMsg:
+            level = LogLevel::LogLevelError;
+            break;
+        case QtFatalMsg:
+            level = LogLevel::LogLevelCritical;
+            break;
+        default:
+            level = LogLevel::LogLevelInfo;
+            break;
+    }
+
+    // Extract class name from file path if possible
+    QString className;
+    if (context.file) {
+        QString fileName = QString::fromUtf8(context.file);
+        int lastSlash = fileName.lastIndexOf('/');
+        if (lastSlash != -1) {
+            fileName = fileName.mid(lastSlash + 1);
+        }
+        int dotIndex = fileName.lastIndexOf('.');
+        if (dotIndex != -1) {
+            className = fileName.left(dotIndex);
+        }
+    }
+
+    s_instance->log(level, msg, 
+                   context.file ? QString::fromUtf8(context.file) : QString(),
+                   context.function ? QString::fromUtf8(context.function) : QString(),
+                   className,
+                   context.line);
 }
 
 void Logger::attachPlugin(IPlugin* plugin)

@@ -168,11 +168,23 @@ private slots:
         m_logsDB->clearLogs();
         m_logger->info("Database cleared", __FILE__, __FUNCTION__, "MainWindow");
     }
+    
+    void onQtLoggingDemoClicked() {
+        m_logger->info("=== Qt Logging Demo Started ===", __FILE__, __FUNCTION__, "MainWindow");
+        
+        // These Qt logging calls will be captured by our message handler
+        qDebug() << "This is a qDebug message from MainWindow";
+        qInfo() << "This is a qInfo message from MainWindow";
+        qWarning() << "This is a qWarning message from MainWindow";
+        qCritical() << "This is a qCritical message from MainWindow";
+        
+        m_logger->info("=== Qt Logging Demo Ended ===", __FILE__, __FUNCTION__, "MainWindow");
+    }
 
 private:
     void setupUI() {
         setWindowTitle("QLogger Example with Plugin System");
-        setFixedSize(400, 600);
+        setFixedSize(400, 650);
         
         QVBoxLayout* layout = new QVBoxLayout(this);
         
@@ -189,6 +201,7 @@ private:
         QPushButton* levelBtn = new QPushButton("Log Level Demo");
         QPushButton* dbBtn = new QPushButton("Database Demo");
         QPushButton* clearDbBtn = new QPushButton("Clear Database");
+        QPushButton* qtLogBtn = new QPushButton("Qt Logging Demo");
         
         connect(infoBtn, &QPushButton::clicked, this, &MainWindow::onInfoClicked);
         connect(warningBtn, &QPushButton::clicked, this, &MainWindow::onWarningClicked);
@@ -198,6 +211,7 @@ private:
         connect(levelBtn, &QPushButton::clicked, this, &MainWindow::onLogLevelDemoClicked);
         connect(dbBtn, &QPushButton::clicked, this, &MainWindow::onDatabaseDemoClicked);
         connect(clearDbBtn, &QPushButton::clicked, this, &MainWindow::onClearDatabaseClicked);
+        connect(qtLogBtn, &QPushButton::clicked, this, &MainWindow::onQtLoggingDemoClicked);
         
         layout->addWidget(infoBtn);
         layout->addWidget(warningBtn);
@@ -207,6 +221,7 @@ private:
         layout->addWidget(levelBtn);
         layout->addWidget(dbBtn);
         layout->addWidget(clearDbBtn);
+        layout->addWidget(qtLogBtn);
         
         QLabel* info = new QLabel("Check the console output, 'example.log' file, and 'example_logs.db' database for log messages.");
         info->setWordWrap(true);
@@ -241,6 +256,11 @@ int main(int argc, char *argv[])
     // Demonstrate convenience macros in main() scope
     LOG_INFO("This is using the LOG_INFO macro");
     LOG_WARNING("This is using the LOG_WARNING macro");
+    
+    // Now all Qt logging (qDebug, qWarning, etc.) will go through our logger
+    qDebug() << "This qDebug message will be captured by our logger";
+    qInfo() << "This qInfo message will be captured by our logger";
+    qWarning() << "This qWarning message will be captured by our logger";
     
     MainWindow window(logger);
     window.show();

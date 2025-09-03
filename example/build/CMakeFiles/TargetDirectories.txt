@@ -1,0 +1,5 @@
+/Users/jakeferrer2020gmail.com/temp/QLogger/example/build/CMakeFiles/QLoggerExample.dir
+/Users/jakeferrer2020gmail.com/temp/QLogger/example/build/CMakeFiles/edit_cache.dir
+/Users/jakeferrer2020gmail.com/temp/QLogger/example/build/CMakeFiles/rebuild_cache.dir
+/Users/jakeferrer2020gmail.com/temp/QLogger/example/build/CMakeFiles/QLoggerExample_autogen_timestamp_deps.dir
+/Users/jakeferrer2020gmail.com/temp/QLogger/example/build/CMakeFiles/QLoggerExample_autogen.dir
